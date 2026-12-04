@@ -169,6 +169,7 @@ window.KeyGame = (() => {
     //        'mouse' (cliquer), '?' (sans aide)
     function keysHtml(spec) {
         if (spec === 'mouse') return `<span class="keys">${mouseSvg()}</span>`;
+        if (spec === 'drag') return `<span class="keys">${mouseSvg()}<span class="plus">cliquer-glisser ↔</span></span>`;
         if (spec === 'type') return '<span class="keys"><kbd class="key active wide">abc</kbd><span class="plus">puis</span><kbd class="key active wide">Entrée ↵</kbd></span>';
         const parts = spec.split('+');
         const html = parts.map((part) => part.split('/')

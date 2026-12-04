@@ -945,3 +945,134 @@ h2 {
 .doc.no-state .doc-state {
     display: none;
 }
+
+/* ---------- Texte à sélectionner en cliquant-glissant ---------- */
+.word {
+    cursor: text;
+}
+
+.words .selected {
+    background-color: #9cc7f5;
+}
+
+/* ---------- Liste à compléter (Annuler) ---------- */
+.note-line {
+    padding: 0 4px;
+}
+
+.note-line.arrived {
+    animation: flash-in 0.8s ease-out;
+}
+
+.type-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.type-input {
+    flex: 1;
+    font-size: 18px;
+    padding: 4px 8px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    user-select: text;
+}
+
+/* ---------- Explorateur de fichiers ---------- */
+.doc-title .icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+}
+
+.doc-name {
+    white-space: nowrap;
+}
+
+.explorer.clickable {
+    cursor: default;
+}
+
+.files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 110px;
+    align-content: flex-start;
+}
+
+.file {
+    width: 96px;
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-radius: 5px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.file:hover {
+    background-color: #f4f4f9;
+}
+
+/* Fichier sélectionné, en bleu clair comme dans l'explorateur de Windows */
+.file.selected {
+    background-color: #cce4fb;
+    border-color: #9cc7f5;
+}
+
+/* Fichier coupé : pâle, il partira au moment de coller */
+.file.cut {
+    opacity: 0.4;
+}
+
+.file.arrived {
+    animation: flash-in 0.8s ease-out;
+}
+
+.file .icon {
+    width: 40px;
+    height: 40px;
+}
+
+.rename-input {
+    width: 90px;
+    font-size: 14px;
+    padding: 1px 3px;
+    border: 2px solid #333;
+    border-radius: 3px;
+    text-align: center;
+    user-select: text;
+}
+
+.doc-pair.three .file {
+    width: 84px;
+    font-size: 13px;
+}
+
+.doc.mini .file {
+    width: 80px;
+    font-size: 12px;
+}
+
+.doc.mini .file .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.demo-rename {
+    background-color: #9cc7f5;
+}
+
+.demo-rename.typing {
+    background: none;
+    border-bottom: 2px solid #333;
+}

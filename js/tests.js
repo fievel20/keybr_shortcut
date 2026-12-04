@@ -50,6 +50,13 @@
         if (!hint) return;
         if (hint === 'mouse') {
             if (goal) click(goal);
+        } else if (hint === 'drag') {
+            // Cliquer-glisser du premier au dernier mot
+            const start = $('#board [data-goal-start]');
+            const end = $('#board [data-goal-end]');
+            start.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+            end.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+            document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
         } else if (hint === 'type') {
             goal.value = goal.dataset.value;
             key('enter');
@@ -76,6 +83,35 @@
         key('ctrl+v');
         log(errorsCount() === 1, 'Copier : Ctrl + V avant Ctrl + C compte une erreur');
         log(/copier/.test($('#feedback').textContent), 'Copier : l’erreur est expliquée');
+
+        // Copier, niveau 2 : un simple clic ne sélectionne pas le texte
+        KeyGame.startActivity(byId('copier'), 2);
+        const firstWord = $('#board [data-goal-start]');
+        firstWord.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+        log($('#keysHint').dataset.hint === 'drag' && errorsCount() === 0, 'Copier : un simple clic ne sélectionne pas, sans compter d’erreur');
+        key('ctrl+c');
+        log(errorsCount() === 1, 'Copier : Ctrl + C sans sélection compte une erreur');
+
+        // Annuler, niveau 2 : Ctrl + Z avant d'avoir tapé le mot
+        KeyGame.startActivity(byId('annuler'), 2);
+        key('ctrl+z');
+        log(errorsCount() === 1 && /tapez/.test($('#feedback').textContent), 'Annuler : Ctrl + Z avant de taper compte une erreur expliquée');
+
+        // Fichiers, niveau 1 : coller dans le mauvais dossier
+        KeyGame.startActivity(byId('fichiers'), 1);
+        step();
+        await wait(10);
+        step();
+        await wait(10);
+        const wrongFolder = Array.from(document.querySelectorAll('#board .explorer')).find((w, i) => i > 0 && !w.dataset.goal);
+        click(wrongFolder);
+        log(errorsCount() === 1, 'Fichiers : coller dans le mauvais dossier compte une erreur');
+
+        // Renommer : F2 sans fichier sélectionné
+        KeyGame.startActivity(byId('renommer'), 1);
+        key('f2');
+        log(errorsCount() === 1, 'Renommer : F2 avant de sélectionner le fichier compte une erreur');
 
         // Lettre sans Ctrl
         KeyGame.startActivity(byId('tout'), 1);

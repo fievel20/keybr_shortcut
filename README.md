@@ -9,10 +9,12 @@ C'est le petit frère de [mouse-clic-game](https://github.com/fievel20/mouse-cli
 | Atelier | Raccourci | Niveau 1 | Niveau 2 | Niveau 3 |
 | --- | --- | --- | --- | --- |
 | Tout sélectionner | Ctrl + A | Sélectionner tout le texte | Tout sélectionner, puis tout effacer (Suppr) | Cliquer dans le bon document, puis le vider |
-| Copier-coller | Ctrl + C, Ctrl + V | Le texte est déjà sélectionné : copier, puis coller | Sélectionner, copier, cliquer dans la case, coller | Remplir un formulaire : deux copier-coller |
+| Copier-coller | Ctrl + C, Ctrl + V | Le texte est déjà sélectionné : copier, puis coller | Sélectionner en cliquant-glissant, copier, cliquer dans la case, coller | Remplir un formulaire : deux copier-coller (sélection par cliquer-glisser) |
 | Couper-coller | Ctrl + X, Ctrl + V | La ligne est déjà sélectionnée : couper, puis coller | Sélectionner, couper, cliquer dans l'autre liste, coller | Ranger dans la bonne liste : fruits ou légumes |
 | Enregistrer | Ctrl + S | Enregistrer un document | Un nouveau document : lui donner un nom (« Enregistrer sous ») | Trouver le document pas enregistré |
-| Annuler | Ctrl + Z | Retrouver un texte effacé par erreur | Annuler plusieurs fois de suite (le chat a marché sur le clavier) | Annuler, puis enregistrer |
+| Annuler | Ctrl + Z | Retrouver un texte effacé par erreur | Taper un mot, l'annuler, puis taper autre chose | Taper deux mots, les annuler tous les deux, taper le bon, puis enregistrer |
+| Fichiers | Ctrl + C, X, V, A | Copier un fichier dans un dossier | Déplacer un fichier (couper, puis coller) dans le bon dossier | Tout sélectionner et tout déplacer d'un coup |
+| Renommer | F2 | Renommer un fichier | Trouver la bonne photo parmi des noms qui se ressemblent, puis la renommer | Copier un fichier, puis renommer la copie |
 | Grand défi | Tous | Tous les raccourcis mélangés, avec l'aide | Sans l'aide : les touches ne sont plus montrées | Sans l'aide, contre la montre |
 
 Un **presse-papiers** visible, sous le plateau, montre ce qui a été copié ou coupé.
@@ -22,7 +24,7 @@ Un **presse-papiers** visible, sous le plateau, montre ce qui a été copié ou 
 - Tous les ateliers sont ouverts dès le départ ; le chemin donne seulement un ordre conseillé. Dans un atelier, on commence par le niveau 1. Les niveaux 2 et 3 se débloquent avec ★★ au niveau précédent.
 - Une erreur est toujours expliquée : mauvais raccourci (« Ctrl + V sert à coller. Ici, il faut Ctrl + C pour copier. »), lettre tapée sans garder Ctrl enfoncée, mauvais document, mauvaise liste…
 - Une touche sans rapport (une autre lettre, une flèche) ne compte pas d'erreur.
-- De 1 à 3 étoiles selon le nombre d'erreurs. Le niveau 3 réussi avec ★★ rapporte le badge de l'atelier. Avec les 6 badges : le diplôme.
+- De 1 à 3 étoiles selon le nombre d'erreurs. Le niveau 3 réussi avec ★★ rapporte le badge de l'atelier. Avec les 8 badges : le diplôme.
 - Quand tous les niveaux sont terminés, le **mode libre** tire des exercices au hasard, sans fin.
 - La première fois qu'on ouvre un atelier, une **démonstration animée** montre le raccourci (les touches s'enfoncent, le texte réagit). Le bouton « ▶ Revoir la démo » la rejoue.
 
@@ -61,7 +63,8 @@ return {
     goal: 'Copiez « Paul Durand » dans la case « Nom ».',   // consigne sans aide (Grand défi)
     done: 'Bravo ! Copié… puis collé.',
     steps: [
-        { click: morceau, text: 'Cliquez sur « Paul Durand »…', need: 'cliquez d’abord sur…', do: () => … },
+        { select: mots, text: 'Sélectionnez « Paul Durand »…', need: 'sélectionnez d’abord…' },   // cliquer-glisser
+        { click: fichier, text: 'Cliquez sur le fichier…', need: 'cliquez d’abord sur…', do: () => … },
         { keys: ['ctrl+c'], text: 'Appuyez sur Ctrl + C…', ok: 'C’est copié !', do: () => … },
         { type: champ, value: 'courses', text: 'Tapez « courses », puis Entrée.' }
     ]

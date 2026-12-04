@@ -98,16 +98,20 @@ window.KeyDemo = (() => {
         },
         async copier() {
             setKeys(['ctrl', 'c', 'v']);
-            const d = miniDoc('message.txt', 'Mon nom : <span class="chunk">Jeanne Martin</span>', 10, 20, 180);
+            const d = miniDoc('message.txt', 'Mon nom : <span class="words"><span class="word">Jeanne</span><span class="gap"> </span><span class="word">Martin</span></span>.', 10, 20, 180);
             const f = miniDoc('Formulaire', 'Nom : <span class="field"></span>', 200, 20, 130);
             const c = clip();
-            const word = d.querySelector('.chunk');
+            const [first, last] = d.querySelectorAll('.word');
             const box = f.querySelector('.field');
             await caption('Copier-coller : recopier un texte sans le retaper.', 2200);
-            captionElement.textContent = 'Cliquez sur le texte pour le sélectionner…';
-            await click(word);
-            word.classList.add('selected');
-            captionElement.textContent = '…puis Ctrl + C : le texte est copié dans le presse-papiers.';
+            captionElement.textContent = 'Cliquez sur le premier mot et gardez le bouton enfoncé…';
+            await moveTo(first);
+            first.classList.add('selected');
+            captionElement.textContent = '…glissez jusqu’au dernier mot, puis relâchez.';
+            await moveTo(last);
+            d.querySelectorAll('.words span').forEach((n) => n.classList.add('selected'));
+            await wait(600);
+            captionElement.textContent = 'Le texte est sélectionné. Ctrl + C : il est copié dans le presse-papiers.';
             await wait(900);
             await shortcut('c', () => { c.querySelector('span').textContent = '« Jeanne Martin »'; });
             captionElement.textContent = 'Cliquez dans la case…';
@@ -160,7 +164,78 @@ window.KeyDemo = (() => {
             captionElement.textContent = 'Pas de panique : Ctrl + Z annule la dernière modification.';
             await wait(1000);
             await shortcut('z', () => { body.innerHTML = '<span class="doc-text">Chère Marie, merci pour ta carte.</span>'; });
-            await caption('Le texte est revenu ! Chaque Ctrl + Z remonte d’un pas en arrière.', 2800);
+            await caption('Le texte est revenu !', 1600);
+            body.innerHTML = '<div class="note-line">• café</div><div class="type-row">✏️ <span class="demo-typing"></span></div>';
+            d.querySelector('.doc-title span').textContent = 'courses.txt';
+            const typing = body.querySelector('.demo-typing');
+            captionElement.textContent = 'Ça marche aussi pour ce qu’on tape : on ajoute « sucre »…';
+            for (const letter of 'sucre') {
+                typing.textContent += letter;
+                await wait(180);
+            }
+            await wait(400);
+            typing.textContent = '';
+            const line = document.createElement('div');
+            line.className = 'note-line arrived';
+            line.textContent = '• sucre';
+            body.insertBefore(line, body.querySelector('.type-row'));
+            await caption('…mais ce n’était pas le bon mot.', 1600);
+            captionElement.textContent = 'Ctrl + Z : « sucre » disparaît.';
+            await shortcut('z', () => line.remove());
+            await caption('Chaque Ctrl + Z remonte d’un pas en arrière. Ensuite, on tape le bon mot.', 2800);
+        },
+        async fichiers() {
+            setKeys(['ctrl', 'c', 'x', 'v']);
+            const src = put(`<div class="doc-title"><span>Téléchargements</span></div><div class="doc-body"><div class="file">${Editor.ICONS.image}<span>plage.jpg</span></div></div>`, 10, 20, 'doc mini');
+            const dst = put('<div class="doc-title"><span>Photos</span></div><div class="doc-body"><div class="files"></div></div>', 180, 20, 'doc mini');
+            src.style.width = dst.style.width = '150px';
+            const c = clip();
+            const file = src.querySelector('.file');
+            await caption('Les mêmes raccourcis marchent pour les fichiers !', 2200);
+            captionElement.textContent = 'Cliquez sur le fichier pour le sélectionner…';
+            await click(file);
+            file.classList.add('selected');
+            captionElement.textContent = '…Ctrl + X pour le couper (ou Ctrl + C pour le copier)…';
+            await wait(800);
+            await shortcut('x', () => { file.classList.add('cut'); c.querySelector('span').textContent = '« plage.jpg »'; });
+            captionElement.textContent = '…cliquez dans le dossier « Photos », puis Ctrl + V.';
+            const area = dst.querySelector('.doc-body');
+            await click(area);
+            dst.classList.add('active');
+            await shortcut('v', () => { dst.querySelector('.files').appendChild(file); file.classList.remove('cut'); });
+            await caption('Le fichier est rangé ! Et Ctrl + A sélectionne tous les fichiers d’un dossier.', 2800);
+        },
+        async renommer() {
+            setKeys(['f2', 'enter']);
+            const win = put(`<div class="doc-title"><span>Bureau</span></div><div class="doc-body"><div class="file">${Editor.ICONS.file}<span class="file-name">document1.txt</span></div></div>`, 90, 30, 'doc mini');
+            win.style.width = '160px';
+            const file = win.querySelector('.file');
+            const label = file.querySelector('.file-name');
+            await caption('Pour changer le nom d’un fichier…', 1800);
+            captionElement.textContent = 'Cliquez sur le fichier…';
+            await click(file);
+            file.classList.add('selected');
+            captionElement.textContent = '…puis appuyez sur F2, tout en haut du clavier.';
+            await wait(800);
+            keyEl('f2').classList.add('pressed');
+            label.innerHTML = '<span class="demo-rename">document1</span>.txt';
+            await wait(500);
+            keyEl('f2').classList.remove('pressed');
+            await caption('Le nom est sélectionné : tapez le nouveau nom.', 1800);
+            const edit = label.querySelector('.demo-rename');
+            edit.textContent = '';
+            edit.classList.add('typing');
+            for (const letter of 'courses') {
+                edit.textContent += letter;
+                await wait(160);
+            }
+            captionElement.textContent = 'Appuyez sur Entrée pour valider.';
+            await wait(600);
+            keyEl('enter').classList.add('pressed');
+            label.textContent = 'courses.txt';
+            await wait(400);
+            keyEl('enter').classList.remove('pressed');
+            await caption('Le fichier s’appelle maintenant « courses.txt ». L’extension (.txt) ne change pas.', 2800);
         },
         async defi() {
             setKeys(['ctrl', 'a', 'c', 'v', 'x', 'z', 's']);
