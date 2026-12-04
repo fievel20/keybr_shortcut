@@ -3,6 +3,7 @@
 // scénarios vérifient que les erreurs sont bien comptées.
 (() => {
     const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const report = document.createElement('div');
@@ -112,6 +113,20 @@
         KeyGame.startActivity(byId('renommer'), 1);
         key('f2');
         log(errorsCount() === 1, 'Renommer : F2 avant de sélectionner le fichier compte une erreur');
+
+        // Mission, niveau 2 : la fausse manœuvre s'annule avec Ctrl + Z, pas avec Ctrl + V
+        KeyGame.startActivity(byId('mission'), 2);
+        for (let i = 0; i < 5; i++) {
+            step();
+            await wait(10);
+        }
+        await wait(80);
+        log(/Oups/.test($('#board .mission-note').textContent), 'Mission : la fausse manœuvre est annoncée');
+        key('ctrl+v');
+        log(errorsCount() === 1, 'Mission : Ctrl + V au lieu de Ctrl + Z compte une erreur');
+        key('ctrl+z');
+        await wait(10);
+        log($$('#board .mission-task.done').length === 2, 'Mission : les tâches réussies se cochent');
 
         // Lettre sans Ctrl
         KeyGame.startActivity(byId('tout'), 1);

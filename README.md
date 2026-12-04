@@ -16,6 +16,9 @@ C'est le petit frère de [mouse-clic-game](https://github.com/fievel20/mouse-cli
 | Fichiers | Ctrl + C, X, V, A | Copier un fichier dans un dossier | Déplacer un fichier (couper, puis coller) dans le bon dossier | Tout sélectionner et tout déplacer d'un coup |
 | Renommer | F2 | Renommer un fichier | Trouver la bonne photo parmi des noms qui se ressemblent, puis la renommer | Copier un fichier, puis renommer la copie |
 | Grand défi | Tous | Tous les raccourcis mélangés, avec l'aide | Sans l'aide : les touches ne sont plus montrées | Sans l'aide, contre la montre |
+| **Ranger les fichiers** (mission finale) | Tous | Ranger, copier, renommer des fichiers du bureau | Le grand ménage : tout copier depuis la clé USB, annuler une fausse manœuvre, renommer puis ranger | Sans l'aide : 7 tâches, à vous de trouver les raccourcis |
+
+La **mission finale** garde le même bureau d'une tâche à l'autre (fenêtres Bureau, Photos, Documents, Musique, Clé USB) et affiche une liste de tâches qui se cochent au fur et à mesure.
 
 Un **presse-papiers** visible, sous le plateau, montre ce qui a été copié ou coupé.
 
@@ -24,7 +27,7 @@ Un **presse-papiers** visible, sous le plateau, montre ce qui a été copié ou 
 - Tous les ateliers sont ouverts dès le départ ; le chemin donne seulement un ordre conseillé. Dans un atelier, on commence par le niveau 1. Les niveaux 2 et 3 se débloquent avec ★★ au niveau précédent.
 - Une erreur est toujours expliquée : mauvais raccourci (« Ctrl + V sert à coller. Ici, il faut Ctrl + C pour copier. »), lettre tapée sans garder Ctrl enfoncée, mauvais document, mauvaise liste…
 - Une touche sans rapport (une autre lettre, une flèche) ne compte pas d'erreur.
-- De 1 à 3 étoiles selon le nombre d'erreurs. Le niveau 3 réussi avec ★★ rapporte le badge de l'atelier. Avec les 8 badges : le diplôme.
+- De 1 à 3 étoiles selon le nombre d'erreurs. Le niveau 3 réussi avec ★★ rapporte le badge de l'atelier. Avec les 9 badges : le diplôme.
 - Quand tous les niveaux sont terminés, le **mode libre** tire des exercices au hasard, sans fin.
 - La première fois qu'on ouvre un atelier, une **démonstration animée** montre le raccourci (les touches s'enfoncent, le texte réagit). Le bouton « ▶ Revoir la démo » la rejoue.
 

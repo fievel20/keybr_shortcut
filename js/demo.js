@@ -237,6 +237,25 @@ window.KeyDemo = (() => {
             keyEl('enter').classList.remove('pressed');
             await caption('Le fichier s’appelle maintenant « courses.txt ». L’extension (.txt) ne change pas.', 2800);
         },
+        async mission() {
+            setKeys(['ctrl', 'a', 'c', 'x', 'v', 'z', 'f2']);
+            const list = put('<div class="mission-tasks-title">📋 Ma liste</div><div class="mission-task current">Ranger la photo</div><div class="mission-task">Renommer le document</div><div class="mission-task">Tout copier sur la clé</div>', 8, 10, 'mission-tasks mini-tasks');
+            const bureau = put(`<div class="doc-title"><span>Bureau</span></div><div class="doc-body"><div class="file">${Editor.ICONS.image}<span>plage.jpg</span></div></div>`, 175, 10, 'doc mini');
+            bureau.style.width = '150px';
+            await caption('Mission finale : un bureau en désordre, et une liste de tâches à cocher.', 2800);
+            await caption('Chaque tâche utilise les raccourcis appris : couper, copier, coller, tout sélectionner, renommer…', 3000);
+            const file = bureau.querySelector('.file');
+            await click(file);
+            file.classList.add('selected');
+            await shortcut('x', () => file.classList.add('cut'));
+            await wait(300);
+            file.remove();
+            const [first, second] = list.querySelectorAll('.mission-task');
+            first.classList.replace('current', 'done');
+            second.classList.add('current');
+            await caption('Une tâche réussie se coche. En cas de fausse manœuvre : Ctrl + Z !', 2800);
+            await caption('Au niveau 3, plus aucune aide : à vous de jouer !', 2400);
+        },
         async defi() {
             setKeys(['ctrl', 'a', 'c', 'v', 'x', 'z', 's']);
             await caption('Le Grand défi mélange tous les raccourcis.', 2200);

@@ -265,6 +265,7 @@ window.Editor = (() => {
                 locked = true;
                 roundId++;
                 game.setHint('');
+                if (current.onDone) current.onDone();
                 game.setFeedback(current.done || 'Bravo !', 'good');
                 game.success(nextRound, 1100);
                 return;
@@ -390,7 +391,8 @@ window.Editor = (() => {
         game.onCleanup(() => document.removeEventListener('mouseup', endDrag));
 
         function nextRound() {
-            area.innerHTML = '';
+            // keep : la manche suivante garde le même plateau (mission finale)
+            if (!current || !current.keep) area.innerHTML = '';
             drag = null;
             index = 0;
             const id = ++roundId;

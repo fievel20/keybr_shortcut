@@ -1076,3 +1076,112 @@ h2 {
     background: none;
     border-bottom: 2px solid #333;
 }
+
+/* ---------- Mission finale : ranger les fichiers ---------- */
+/* Plus large que les autres plateaux : la liste de tâches et le bureau côte à côte */
+.kb-area.mission-area {
+    width: 880px;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.mission-tasks {
+    width: 210px;
+    flex-shrink: 0;
+    padding: 12px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-size: 15px;
+}
+
+.mission-tasks-title {
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.mission-task {
+    padding: 5px 4px 5px 24px;
+    position: relative;
+    color: #808080;
+}
+
+.mission-task::before {
+    content: '☐';
+    position: absolute;
+    left: 4px;
+}
+
+.mission-task.current {
+    color: #333;
+    font-weight: bold;
+}
+
+.mission-task.done {
+    color: #4caf50;
+}
+
+.mission-task.done::before {
+    content: '☑';
+}
+
+.mission-desk {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.mission-folders {
+    display: flex;
+    gap: 8px;
+}
+
+.mission-folders > .doc {
+    flex: 1;
+    min-width: 0;
+}
+
+.mission-folders .doc-title {
+    font-size: 13px;
+    padding: 5px 6px;
+}
+
+.mission-folders .doc-body {
+    padding: 6px;
+    min-height: 0;
+}
+
+.mission-folders .files {
+    min-height: 90px;
+}
+
+.mission-folders .file {
+    width: 70px;
+    font-size: 12px;
+}
+
+.mission-folders .file .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.mission-desk .explorer:first-child .files {
+    min-height: 80px;
+}
+
+.mission-note:empty {
+    display: none;
+}
+
+.mini-tasks {
+    width: 150px;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.mini-tasks .mission-tasks-title {
+    font-size: 13px;
+}
