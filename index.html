@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keybr Shortcut</title>
+    <!-- ?v=… : numéro de version, le même pour tous les fichiers. À changer à chaque mise en ligne,
+         pour que les navigateurs rechargent tout ensemble. -->
+    <link rel="stylesheet" href="style.css?v=2026-12-04">
+</head>
+<body>
+
+<!-- Menu principal -->
+<div class="container" id="menu">
+    <h1>Keybr Shortcut</h1>
+    <p class="subtitle">Apprenez les raccourcis clavier les plus utiles, un atelier à la fois.</p>
+    <div class="badges" id="badges"></div>
+    <div class="path" id="cards"></div>
+    <button class="link-button" id="resetProgress">Effacer ma progression</button>
+</div>
+
+<!-- Écran de jeu -->
+<div class="container hidden" id="game">
+    <div class="topbar">
+        <button class="back-button" id="backButton">← Menu</button>
+        <div class="titles">
+            <h2 id="gameTitle"></h2>
+            <div class="level-text" id="levelText"></div>
+        </div>
+        <div class="top-actions">
+            <button class="back-button" id="demoButton">▶ Revoir la démo</button>
+        </div>
+    </div>
+    <div class="instruction">
+        <div class="keys-hint" id="keysHint"></div>
+        <div class="message">
+            <div class="instruction-text" id="instruction"></div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="stats">
+        <span class="score" id="score">Réussites : 0 / 5</span>
+        <span class="errors" id="errors">Erreurs : 0</span>
+        <span class="timer" id="timer">Temps : 00:00</span>
+    </div>
+</div>
+
+<!-- Fenêtre de résultat -->
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <div class="result-message" id="resultMessage"></div>
+        <div class="result-detail" id="resultDetail"></div>
+        <button class="reset-button hidden" id="nextLevelButton">Niveau suivant →</button>
+        <button class="reset-button hidden" id="nextActivityButton"></button>
+        <button class="reset-button" id="replayButton">Rejouer</button>
+        <button class="reset-button secondary" id="menuButton">Retour au menu</button>
+    </div>
+</div>
+
+<!-- Démonstration animée d'un atelier -->
+<div id="demoModal" class="modal">
+    <div class="modal-content demo-content">
+        <div class="demo-title" id="demoTitle"></div>
+        <div class="demo-stage">
+            <div class="demo-scene" id="demoScene"></div>
+            <div class="demo-keys" id="demoKeys"></div>
+        </div>
+        <div class="demo-caption" id="demoCaption"></div>
+        <button class="reset-button secondary" id="demoReplay">↺ Revoir</button>
+        <button class="reset-button" id="demoGo">C’est parti !</button>
+    </div>
+</div>
+
+<!-- Scripts classiques (pas de modules) : le jeu s'ouvre aussi par double-clic sur index.html -->
+<script src="js/core.js?v=2026-12-04"></script>
+<script src="js/editeur.js?v=2026-12-04"></script>
+<script src="js/demo.js?v=2026-12-04"></script>
+<script src="js/ateliers/tout.js?v=2026-12-04"></script>
+<script src="js/ateliers/copier.js?v=2026-12-04"></script>
+<script src="js/ateliers/couper.js?v=2026-12-04"></script>
+<script src="js/ateliers/enregistrer.js?v=2026-12-04"></script>
+<script src="js/ateliers/annuler.js?v=2026-12-04"></script>
+<script src="js/ateliers/defi.js?v=2026-12-04"></script>
+<script>
+    KeyGame.start();
+    // index.html?test : joue automatiquement tous les niveaux
+    if (KeyGame.isTest) {
+        const tests = document.createElement('script');
+        tests.src = 'js/tests.js' + new URL(document.querySelector('script[src*="core.js"]').src).search;
+        document.body.appendChild(tests);
+    }
+</script>
+</body>
+</html>

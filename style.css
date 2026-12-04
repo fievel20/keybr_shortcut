@@ -1,0 +1,947 @@
+/* Charte reprise de mouse-clic-game (elle-même reprise de OCN-mouse-campus) :
+   fond #f4f4f9, texte #333, cases blanches ombrées, murs #808080,
+   succès #4caf50, erreur #ff4c4c, icônes au trait noir. */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    user-select: none;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0 0 4px;
+}
+
+h2 {
+    font-size: 26px;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin: 0 0 16px;
+}
+
+/* ---------- Menu ---------- */
+/* ---------- Chemin ---------- */
+/* 6 étapes par ligne ; une ligne sur deux se lit de droite à gauche */
+/* 6 cartes de 150 px et 5 liaisons de 12 px */
+.path {
+    width: 960px;
+    margin: 0 auto;
+}
+
+.path-row {
+    display: flex;
+    align-items: stretch;
+}
+
+.path-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.path .card {
+    width: 150px;
+    padding: 10px 2px;
+    gap: 6px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.path .card .card-title {
+    font-size: 15px;
+}
+
+.path .card .card-text {
+    font-size: 11px;
+}
+
+.path .levels {
+    gap: 2px;
+}
+
+.path .level {
+    width: 33px;
+    font-size: 9px;
+}
+
+.path .level .stars {
+    font-size: 10px;
+}
+
+/* Liaison pointillée entre deux étapes, verte une fois l'étape franchie */
+.connector {
+    width: 12px;
+    align-self: center;
+    border-top: 4px dotted #c8c8c8;
+}
+
+.connector.done,
+.turn.done {
+    border-color: #4caf50;
+}
+
+/* Virage vers la ligne suivante, sous la dernière carte */
+.turn {
+    width: 0;
+    height: 22px;
+    /* Au milieu de la carte du bout de ligne (150 px de large) */
+    margin: 0 73px 0 auto;
+    border-right: 4px dotted #c8c8c8;
+}
+
+.turn.left {
+    margin: 0 auto 0 73px;
+}
+
+.card {
+    position: relative;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    border: 3px solid transparent;
+    padding: 12px 8px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+.card .step {
+    font-size: 13px;
+    color: #808080;
+}
+
+.card-badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 22px;
+}
+
+/* Cartes étroites du chemin : la médaille, plus petite, ne touche pas « Étape N » */
+.path .card-badge {
+    top: 3px;
+    right: 3px;
+    font-size: 14px;
+}
+
+/* ---------- Badges ---------- */
+.badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.medals {
+    display: flex;
+    gap: 3px;
+}
+
+/* Médailles : la lettre du raccourci, dorée une fois le badge gagné */
+.medal {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e6;
+    border: 3px solid #c8c8c8;
+    box-sizing: border-box;
+}
+
+
+.medal.earned {
+    background-color: #ffe08a;
+    border-color: #f5b301;
+}
+
+
+.diploma {
+    font-weight: bold;
+    color: #4caf50;
+}
+
+/* Bouton du mode libre, affiché seulement quand tous les niveaux sont terminés */
+.free-button {
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #4caf50;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.free-button:hover {
+    background-color: #43a047;
+}
+
+/* Nouveau badge annoncé en fin de partie */
+.new-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+    animation: badge-in 0.6s ease-out;
+}
+
+.new-badge .medal {
+    width: 64px;
+    height: 64px;
+}
+
+
+@keyframes badge-in {
+    from { transform: scale(0.4); opacity: 0; }
+}
+
+.card .card-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.card .card-text {
+    font-size: 15px;
+    min-height: 36px;
+}
+
+.card.skipped {
+    opacity: 0.6;
+}
+
+/* Boutons de niveau sur chaque carte */
+.levels {
+    display: flex;
+    gap: 6px;
+}
+
+.level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 56px;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 12px;
+    color: #333;
+    background-color: #f4f4f9;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.level:hover:not(:disabled) {
+    border-color: #808080;
+}
+
+.level.current {
+    border-color: #4caf50;
+}
+
+.level:disabled {
+    color: #999;
+    cursor: not-allowed;
+}
+
+.level .stars {
+    font-size: 14px;
+    color: #c8c8c8;
+}
+
+.level .stars b {
+    color: #f5b301;
+    font-weight: normal;
+}
+
+.link-button {
+    margin-top: 30px;
+    background: none;
+    border: none;
+    color: #808080;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- Dessin de souris ---------- */
+.mouse-svg {
+    width: 60px;
+    height: 84px;
+}
+
+.mouse-svg .part {
+    fill: #ffffff;
+    stroke: #000;
+    stroke-width: 3;
+}
+
+.mouse-svg .part.active {
+    fill: #4caf50;
+}
+
+.top-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.top-actions .back-button {
+    font-size: 14px;
+}
+
+/* Bouton enfoncé pendant une démonstration */
+.mouse-svg .part.pressed {
+    fill: #1b5e20;
+}
+
+/* ---------- Écran de jeu ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.titles {
+    text-align: left;
+}
+
+.level-text {
+    font-size: 16px;
+    color: #808080;
+    margin-top: 2px;
+}
+
+.back-button {
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 90px;
+    margin-bottom: 15px;
+}
+
+.message {
+    font-size: 22px;
+    width: 460px;
+    text-align: left;
+}
+
+/* L'énoncé reste affiché, en gras ; le commentaire s'affiche en dessous */
+.instruction-text {
+    font-weight: bold;
+}
+
+.feedback {
+    min-height: 26px;
+    margin-top: 6px;
+    font-size: 19px;
+}
+
+.feedback.info {
+    color: #555;
+}
+
+.feedback.bad {
+    color: #ff4c4c;
+}
+
+.feedback.good {
+    color: #4caf50;
+}
+
+.board {
+    position: relative;
+    margin: 0 auto 20px;
+    /* Les z-index des ateliers (fenêtres, menus, bulles) restent entre eux, dans le plateau :
+       ils ne peuvent jamais passer au-dessus de la fenêtre de résultat ou de la démo */
+    isolation: isolate;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 20px;
+}
+
+/* Temps restant pour cliquer */
+.time-bar {
+    height: 8px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.time-bar div {
+    height: 100%;
+    width: 100%;
+    background-color: #4caf50;
+}
+
+.error {
+    background-color: #ff4c4c !important;
+}
+
+.success {
+    background-color: #4caf50 !important;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.modal-content .result-message {
+    font-size: 30px;
+    margin-top: 0;
+}
+.modal-content .result-detail {
+    font-size: 18px;
+    margin-top: 10px;
+}
+.modal-content .reset-button {
+    margin: 20px 5px 0;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.modal-content .reset-button.secondary {
+    background-color: #808080;
+}
+.reset-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.test-report {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 20;
+    width: 340px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 12px;
+    font-size: 13px;
+    text-align: left;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ======================================================================
+   Propre à Keybr Shortcut : touches, documents, presse-papiers
+   ====================================================================== */
+
+/* ---------- Touches du clavier ---------- */
+/* Comme la souris dessinée de mouse-clic-game : la touche à utiliser est en vert */
+.keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    background-color: #ffffff;
+    border: 3px solid #000;
+    border-bottom-width: 6px;
+    border-radius: 7px;
+}
+
+.key.wide {
+    min-width: 64px;
+    font-size: 17px;
+}
+
+.key.active {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+/* Touche enfoncée pendant une démonstration */
+.key.pressed {
+    background-color: #1b5e20;
+    color: #fff;
+    border-bottom-width: 3px;
+    transform: translateY(3px);
+}
+
+.plus {
+    font-size: 20px;
+    font-weight: bold;
+    color: #808080;
+}
+
+.keys-hint {
+    min-width: 150px;
+    display: flex;
+    justify-content: center;
+}
+
+.keys-hint .mouse-svg {
+    width: 48px;
+    height: 68px;
+}
+
+/* Touches plus petites sur les cartes du chemin */
+.card-keys {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+}
+
+.card-keys .keys {
+    gap: 3px;
+}
+
+.card-keys .key {
+    min-width: 30px;
+    height: 32px;
+    padding: 0 4px;
+    font-size: 14px;
+    border-width: 2px;
+    border-bottom-width: 4px;
+}
+
+.card-keys .key.wide {
+    min-width: 40px;
+    font-size: 13px;
+}
+
+.card-keys .plus {
+    font-size: 13px;
+}
+
+.medal-key {
+    font-size: 11px;
+    font-weight: bold;
+    color: #808080;
+}
+
+.medal.earned .medal-key {
+    color: #333;
+}
+
+.new-badge .medal-key {
+    font-size: 22px;
+}
+
+/* ---------- Plateau : documents ---------- */
+.kb-area {
+    width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.doc-pair {
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.doc-pair > .doc {
+    flex: 1;
+}
+
+.doc {
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    overflow: hidden;
+}
+
+.doc.clickable {
+    cursor: text;
+}
+
+/* Document où se trouve le curseur */
+.doc.active {
+    border-color: #808080;
+}
+
+.doc-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background-color: #e0e0e6;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.doc-state {
+    font-weight: normal;
+    color: #4caf50;
+}
+
+.doc.unsaved .doc-state {
+    color: #ff4c4c;
+}
+
+.doc-body {
+    padding: 14px;
+    font-size: 20px;
+    line-height: 1.6;
+    min-height: 60px;
+}
+
+.doc.all-selected .doc-text {
+    background-color: #9cc7f5;
+}
+
+.doc.restored .doc-text {
+    animation: flash-in 0.8s ease-out;
+}
+
+.doc-empty {
+    color: #808080;
+    font-style: italic;
+}
+
+/* Morceau de texte qu'on peut sélectionner : pas de cadre, il faut le repérer soi-même */
+.chunk.clickable {
+    cursor: pointer;
+}
+
+.chunk.selected,
+.line.selected {
+    background-color: #9cc7f5;
+}
+
+/* Ce que le chat a tapé */
+.junk {
+    color: #ff4c4c;
+    font-weight: bold;
+}
+
+.scene-note {
+    font-size: 19px;
+    color: #555;
+}
+
+/* ---------- Cases à remplir ---------- */
+.field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.field-label {
+    width: 105px;
+}
+
+.field {
+    flex: 1;
+    min-height: 32px;
+    padding: 2px 8px;
+    border: 2px solid #c8c8c8;
+    border-radius: 5px;
+    cursor: text;
+    font-size: 18px;
+    line-height: 32px;
+}
+
+.field.active,
+.list.active {
+    border-color: #333;
+}
+
+/* Curseur clignotant dans la case active */
+.field.active:not(.filled)::after,
+.list.active::after {
+    content: '|';
+    animation: blink 1s steps(1) infinite;
+}
+
+.field.filled {
+    background-color: #e8f5e9;
+}
+
+/* ---------- Listes (couper-coller) ---------- */
+.list {
+    min-height: 110px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    padding: 4px;
+    cursor: text;
+}
+
+.line {
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.line.cut {
+    display: none;
+}
+
+.line.arrived {
+    animation: flash-in 0.8s ease-out;
+}
+
+.doc-pair.three .doc-body {
+    font-size: 18px;
+}
+
+/* ---------- Presse-papiers ---------- */
+.clipboard {
+    align-self: center;
+    padding: 8px 16px;
+    font-size: 18px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.clipboard .clip-text {
+    font-weight: bold;
+}
+
+.clipboard.flash {
+    animation: flash-in 0.8s ease-out;
+}
+
+/* ---------- Fenêtre « Enregistrer sous » ---------- */
+.save-dialog {
+    align-self: center;
+    padding: 0 0 16px;
+    font-size: 18px;
+    background-color: #fefefe;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.save-title {
+    padding: 6px 12px;
+    margin-bottom: 14px;
+    background-color: #e0e0e6;
+    font-weight: bold;
+}
+
+.save-dialog label {
+    padding: 0 16px;
+}
+
+.save-input {
+    font-size: 18px;
+    padding: 4px 8px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    user-select: text;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes flash-in {
+    from { background-color: #4caf50; }
+}
+
+/* ---------- Démonstration animée ---------- */
+.demo-content {
+    max-width: 680px;
+    margin: 6% auto;
+}
+
+.demo-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.demo-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.demo-scene {
+    position: relative;
+    width: 340px;
+    height: 220px;
+    background-color: #f4f4f9;
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.demo-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 220px;
+    justify-content: center;
+}
+
+.key.big {
+    min-width: 58px;
+    height: 58px;
+    font-size: 24px;
+}
+
+.key.big.wide {
+    min-width: 80px;
+    font-size: 20px;
+}
+
+.demo-caption {
+    font-size: 20px;
+    min-height: 52px;
+    margin-top: 16px;
+}
+
+.demo-item {
+    position: absolute;
+    transition: left 0.9s ease-in-out, top 0.9s ease-in-out;
+}
+
+.demo-cursor {
+    z-index: 6;
+    /* La pointe de la flèche est sur le point visé */
+    transform: translate(-5px, -2px);
+}
+
+.doc.mini .doc-title {
+    font-size: 12px;
+    padding: 4px 6px;
+}
+
+.doc.mini .doc-body {
+    font-size: 14px;
+    padding: 8px;
+    min-height: 40px;
+}
+
+.doc.mini .field {
+    display: inline-block;
+    min-width: 100px;
+    min-height: 20px;
+    line-height: 20px;
+    font-size: 14px;
+}
+
+.doc.mini .list {
+    min-height: 40px;
+}
+
+.demo-clip {
+    font-size: 15px;
+    padding: 4px 10px;
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.demo-ripple {
+    z-index: 7;
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    border: 3px solid #4caf50;
+    border-radius: 50%;
+    animation: demo-ripple 0.5s ease-out forwards;
+}
+
+@keyframes demo-ripple {
+    from { transform: scale(0.3); opacity: 1; }
+    to { transform: scale(1.4); opacity: 0; }
+}
+
+/* Listes et formulaires : pas d'état d'enregistrement à afficher */
+.doc.no-state .doc-state {
+    display: none;
+}
